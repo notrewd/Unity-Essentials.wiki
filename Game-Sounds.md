@@ -4,7 +4,7 @@
 Game Sounds allows you to create in-game audio with just only a few lines of code.
 
 ## Playing a GameSound
-Playing a GameSound is a really easy and simple process using ``GameSounds.PlaySound()`` method. That's all! Nothing less, nothing more.
+Playing a GameSound is a really easy and simple process using the ``GameSounds.PlaySound()`` method. That's all! Nothing less, nothing more.
 
 ```cs
 using Essentials.Core.GameSounds;
