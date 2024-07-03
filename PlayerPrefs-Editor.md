@@ -23,8 +23,13 @@ You can delete a PlayerPref by right clicking on it and choosing **Delete Player
 ### Applying Changes
 All of the changes will take effect only when applied, meaning that you must hit the **Apply** button for these changed to take effect. Not applying the changes will result in every single change being reverted, including newly created PlayerPrefs, modified PlayerPrefs, and even deleted PlayerPrefs.
 
+### Filtering PlayerPrefs
+You can search for and filter different PlayerPrefs based on the searched key, value or value type. You can do so by clicking on the magnifying glass icon in the search bar.
+
+<img width="493" alt="image" src="https://github.com/NotRewd/Unity-Essentials/assets/48103943/b59d228a-7bff-4bf4-a554-e2939b6e0571">
+
 ### EditorPrefs
-PlayerPrefs Editor has also the capability to show you EditorPrefs. These are internal PlayerPrefs that are used by the Unity Editor, and other third-party plugins and packages. Be very careful when modifying these because even a slight mistake may result in the Unity Editor not behaving correctly. You can also perform the same actions such as creating, modifying and deleting on EditorPrefs.
+PlayerPrefs Editor has also the capability to show you EditorPrefs. These are internal PlayerPrefs that are used by the Unity Editor, and other third-party plugins and packages. Be very careful when modifying these because even a slight mistake may result in the Unity Editor not behaving correctly. You can also perform the same actions such as creating, modifying, deleting and filtering on EditorPrefs.
 
 <img width="608" alt="Screenshot 2024-07-03 at 17 27 27" src="https://github.com/NotRewd/Unity-Essentials/assets/48103943/d6bba6c0-d1dc-400a-a3dc-40994c3e2d86">
 
