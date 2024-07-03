@@ -13,7 +13,7 @@ You can create new directories by filling in the name or path and clicking the *
 You can nest directories inside each other by specifying the path to that directory, for example **_My Folder/Nested Folder_**. If the **_My Folder_** directory does not exist, a new one will be created.
 
 ## Directory References
-First to understand how to use Game Directories in code, you need to know about **directory references**. Each directory has its own directory reference which is used in code to reference the actual directory. You need to set these references in the **Settings** menu in the bottom left corner in the Game Directories window.
+To understand how to use Game Directories in code, you need to know about **directory references**. Each directory has its own directory reference which is used in code to reference the actual directory. You need to set these references in the **Settings** menu in the bottom left corner in the Game Directories window.
 
 <img width="547" alt="image" src="https://github.com/NotRewd/Unity-Essentials/assets/48103943/ed9b39f5-dea1-4281-98ae-97a8f695c8e5">
 
