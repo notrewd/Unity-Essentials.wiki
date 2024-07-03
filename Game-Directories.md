@@ -1,4 +1,3 @@
-# Game Directories
 Game Directories allows you to create and visualize game folders without the need to write any code.
 It can be found in the **Essentials >> Game Directories** menu button.
 
