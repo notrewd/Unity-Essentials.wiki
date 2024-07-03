@@ -65,5 +65,5 @@ public class MyGameDataSaver : MonoBehaviour
 }
 ```
 
-## Modifying DirectoriesList class
+## Modifying DirectoriesList Class
 You can also modify the name of DirectoriesList class or even its location. All of that can be done in the **Settings** menu.
