@@ -1,0 +1,65 @@
+# Game Directories
+Game Directories allows you to create and visualize game folders without the need to write any code.
+It can be found in the **Essentials >> Game Directories** menu button.
+
+<img width="606" alt="Game Directories window" src="https://github.com/NotRewd/Unity-Essentials/assets/48103943/72d8dea7-9e50-46bd-a7c7-a4d184196093"/>
+
+### Nesting Directories
+You can nest directories inside each other by specifying the path to that directory, for example creating a directory **_My Folder/Nested Folder_**. If the **_My Folder_** directory does not exist, a new one will be created.
+
+### Directory References
+First to understand how to use them in code, you need to know about **directory references**. Each directory has its own directory reference which is used in code to reference the actual directory. You need to set these references in the **Settings** menu in the bottom left corner in the Game Directories window. _References can't have whitespaces or start with a number._
+
+<img width="547" alt="image" src="https://github.com/NotRewd/Unity-Essentials/assets/48103943/ed9b39f5-dea1-4281-98ae-97a8f695c8e5">
+
+### Using Directories In Code
+Game Directories automatically, upon applying changes, generates all the needed code for the directories to be created and to function.  To use them in code all you need to do is include ``Essentials.Core.GameDirectories`` namespace and reference the target directory using ``DirectoriesList.<DIRECTORY_REFERENCE>`` by default, which will return the path to the target directory.
+
+### Example Of Referencing MyFolder Directory
+```cs
+using Essentials.Core.GameDirectories;
+using UnityEngine;
+
+public class MyGameDataSaver : MonoBehaviour
+{
+    private string _pathToDirectory;
+
+    private void Start()
+    {
+        _pathToDirectory = DirectoriesList.MyFolder;
+    }
+}
+```
+
+It is a good practice to cache the reference when you are sure of that the directory will not get deleted during runtime, since each call to DirectoriesList actually checks whether that directory exists.
+
+```cs
+using System.IO;
+using Essentials.Core.GameDirectories;
+using UnityEngine;
+
+public class MyGameDataSaver : MonoBehaviour
+{
+    [SerializeField] private string[] _dataArray;
+
+    private void Start()
+    {
+        SaveData();
+    }
+
+    private void SaveData()
+    {
+        // Good idea to actually cache the value before the loop so the GameDirectories system doesn't have to recheck the folder every time.
+        string directoryPath = DirectoriesList.MyFolder;
+
+        foreach (string data in _dataArray)
+        {
+            string currentData = File.ReadAllText(directoryPath);
+            File.WriteAllText(directoryPath, currentData + data + "\n");
+        }
+    }
+}
+```
+
+### Modifying DirectoriesList class
+You can also modify the name of DirectoriesList class or even its location. All of that can be done in the **Settings** menu.
