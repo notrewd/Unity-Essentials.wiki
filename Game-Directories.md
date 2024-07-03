@@ -56,7 +56,7 @@ public class MyGameDataSaver : MonoBehaviour
 
     private void SaveData()
     {
-        // Good idea to actually cache the value before the loop so the GameDirectories system doesn't have to recheck the folder every time.
+        // Good idea to actually cache the value before the loop so the GameDirectories system won't have to recheck the folder every time.
         string directoryPath = DirectoriesList.MyFolder;
 
         foreach (string data in _dataArray)
