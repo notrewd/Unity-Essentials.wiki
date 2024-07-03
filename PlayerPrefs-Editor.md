@@ -34,4 +34,4 @@ PlayerPrefs Editor has also the capability to show you EditorPrefs. These are in
 <img width="608" alt="Screenshot 2024-07-03 at 17 27 27" src="https://github.com/NotRewd/Unity-Essentials/assets/48103943/d6bba6c0-d1dc-400a-a3dc-40994c3e2d86">
 
 ## Show Internal PlayerPrefs
-When editing PlayerPrefs, there is a checkbox below that says "Show Internal PlayerPrefs". This shows the PlayerPrefs that actually the Unity Editor uses, and should never be changed manually.
+When editing PlayerPrefs, there is a checkbox below that says "Show Internal PlayerPrefs". This shows the PlayerPrefs that the Unity Editor uses internally, and should never be changed manually.
