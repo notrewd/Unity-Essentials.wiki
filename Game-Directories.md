@@ -10,7 +10,7 @@ It can be found in the **Essentials >> Game Directories** menu button.
 You can create new directories by filling in the name or path and clicking the **Create Directory** button. If the button is greyed out, it means that the name or path is incorrect.
 
 ## Nesting Directories
-You can nest directories inside each other by specifying the path to that directory, for example **_My Folder/Nested Folder_**. If the **_My Folder_** directory does not exist, a new one will be created.
+You can nest a directory inside another by specifying the path to that directory, for example **_My Folder/Nested Folder_**. If the **_My Folder_** directory does not exist, a new one will be created.
 
 ## Directory References
 To understand how to use Game Directories in code, you need to know about **directory references**. Each directory has its own directory reference which is used in code to reference the actual directory. You need to set these references in the **Settings** menu in the bottom left corner in the Game Directories window.
