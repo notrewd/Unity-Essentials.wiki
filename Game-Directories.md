@@ -10,7 +10,7 @@ It can be found in the **Essentials >> Game Directories** menu button.
 You can nest directories inside each other by specifying the path to that directory, for example creating a directory **_My Folder/Nested Folder_**. If the **_My Folder_** directory does not exist, a new one will be created.
 
 ## Directory References
-First to understand how to use them in code, you need to know about **directory references**. Each directory has its own directory reference which is used in code to reference the actual directory. You need to set these references in the **Settings** menu in the bottom left corner in the Game Directories window. _References can't have whitespaces or start with a number._
+First to understand how to use Game Directories in code, you need to know about **directory references**. Each directory has its own directory reference which is used in code to reference the actual directory. You need to set these references in the **Settings** menu in the bottom left corner in the Game Directories window. _References can't have whitespaces or start with a number._
 
 <img width="547" alt="image" src="https://github.com/NotRewd/Unity-Essentials/assets/48103943/ed9b39f5-dea1-4281-98ae-97a8f695c8e5">
 
