@@ -137,6 +137,8 @@ public class MyCustomClass : MonoBehaviour
 }
 ```
 
+The same goes with float values.
+
 ```cs
 using Essentials.Inspector;
 using UnityEngine;
