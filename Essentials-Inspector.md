@@ -136,3 +136,29 @@ public class MyCustomClass : MonoBehaviour
     [ShowIf("notEqualCondition", "!=2")] public int showIfNotEqual;
 }
 ```
+
+```cs
+using Essentials.Inspector;
+using UnityEngine;
+
+public class MyCustomClass : MonoBehaviour
+{
+    public float lessCondition;
+    [ShowIf("lessCondition", "<2.5f")] public float showIfLess;
+
+    public float lessOrEqualCondition;
+    [ShowIf("lessOrEqualCondition", "<=2.5f")] public float showIfLessOrEqual;
+
+    public float greaterCondition;
+    [ShowIf("greaterCondition", ">2.5f")] public float showIfGreater;
+
+    public float greaterOrEqualCondition;
+    [ShowIf("greaterOrEqualCondition", ">=2.5f")] public float showIfGreaterOrEqual;
+
+    public float equalCondition;
+    [ShowIf("equalCondition", "==2.5f")] public float showIfEqual;
+
+    public float notEqualCondition;
+    [ShowIf("notEqualCondition", "!=2.5f")] public float showIfNotEqual;
+}
+```
