@@ -81,7 +81,61 @@ public class MySoundCreator : MonoBehaviour
 ## Configuring GameSounds Default Settings
 If you don't like the defaults that a GameSound comes with when it is created, perhaps you want every single GameSound that is created to be in a different audio mixer group, or perhaps they all should have lower volumes, then you can use the **GameSounds Editor** to edit those defaults. It is located in the **Essentials >> Game Sounds** menu. Each GameSound that is created will inherit properties from those defaults unless they are overridden by their own configuration.
 
-<img width="573" alt="Screenshot 2024-07-03 at 18 16 00" src="https://github.com/NotRewd/Unity-Essentials/assets/48103943/20e70ab0-0d40-46a8-9901-57e9a5fe0d91">
+<img width="574" alt="GameSounds window" src="https://github.com/NotRewd/Unity-Essentials/assets/48103943/67e1d26d-b420-4dbd-ae61-990f8e90c96f">
+
+## Creating Groups
+Apart from the default settings which are applied to every single GameSound that is created, you can create your own presets called groups and then assign them to a GameSound. A new group can be created by clicking on the _**New Group**_ button in the **Groups** section.
+
+<img width="574" alt="GameSounds window" src="https://github.com/NotRewd/Unity-Essentials/assets/48103943/d846b988-b53d-4236-8493-f305c9f787a1">
+
+## Configuring Groups
+Each group can be configured by clicking on the _**Edit**_ button. Upon doing so, a new window appears with the group properties that is very similar to the default properties in the GameSounds window. From there you can configure your newly created group.
+
+<img width="532" alt="GameSound group window" src="https://github.com/NotRewd/Unity-Essentials/assets/48103943/b1fa6fc5-940d-492e-81b5-5c5f9f05f9b4">
+
+## Assigning a Group
+To use a group, you need to assign it to a GameSound. You can do so by using the ``SetGroup()`` method. Notice that the ``SetGroup()`` method accepts the **group name** as its parameter. This name is case sensitive.
+
+```cs
+using Essentials.Core.GameSounds;
+using UnityEngine;
+
+public class MySoundCreator : MonoBehaviour
+{
+    [SerializeField] private AudioClip _audioClip;
+
+    private void Start()
+    {
+        GameSounds.CreateSound(_audioClip)
+            .SetGroup("My Group 1")
+            .Play();
+    }
+}
+```
+
+## Overwriting a Group
+Perhaps you want to apply a group to a GameSound, but then change one of the settings to something else. You can do this by setting the group and then changing the target setting.
+
+```cs
+using Essentials.Core.GameSounds;
+using UnityEngine;
+
+public class MySoundCreator : MonoBehaviour
+{
+    [SerializeField] private AudioClip _audioClip;
+
+    private void Start()
+    {
+        GameSounds.CreateSound(_audioClip)
+            .SetGroup("My Group 1") // Assign this GameSound to a 'My Group 1' group
+            .SetVolume(0.5f) // Overwrite the volume to 0.5f
+            .SetSpatialBlend(true) // Overwrite the spatial blend to true
+            .Play();
+    }
+}
+```
+
+_Notice that we are setting the group **BEFORE** setting any of the other settings. Changing the settings and then setting a group will make the group overwrite all of the settings set before._
 
 ## Advanced Use Cases
 For more extreme use cases, you can control a GameSound directly by getting its audio source. **The GameSound needs to be already playing to get the audio source since the audio source is created only when the GameSound starts playing.**
@@ -130,6 +184,9 @@ Checks whether a GameSounds is playing or not.
 
 ### void GameSound.SetId(string id)
 Sets the specified ID for a GameSound.
+
+### void GameSound.SetGroup(string groupName)
+Sets the specified group to a GameSound.
 
 ### void GameSound.SetClip(AudioClip audioClip)
 Sets the specified AudioClip for a GameSound.
