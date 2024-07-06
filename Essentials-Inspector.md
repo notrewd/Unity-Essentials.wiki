@@ -86,8 +86,59 @@ public class MyCustomClass : MonoBehaviour
 <img width="405" alt="Screenshot 2024-07-04 at 11 23 41" src="https://github.com/NotRewd/Unity-Essentials/assets/48103943/096d8b5b-ebbe-46bc-a888-b21a6bb18338">
 <img width="405" alt="Screenshot 2024-07-04 at 11 23 52" src="https://github.com/NotRewd/Unity-Essentials/assets/48103943/aaf0881e-b9fb-4bee-9ddb-9839bf7c0ea2">
 
-### Comparing Other Values
-``ShowIf`` attribute can compare not only boolean values but also int, float and string values.
+## HideIf
+A ``HideIf`` attribute hides a property based on a specified condition.
+
+```cs
+using Essentials.Inspector;
+using UnityEngine;
+
+public class MyCustomClass : MonoBehaviour
+{
+    public bool propertyHidden;
+    [HideIf("propertyHidden", true)] public int hideIfProperty;
+}
+```
+
+<img width="405" alt="image" src="https://github.com/NotRewd/Unity-Essentials/assets/48103943/2508e28a-0424-4283-95c0-9e4efb3b86f2">
+<img width="405" alt="image" src="https://github.com/NotRewd/Unity-Essentials/assets/48103943/aa422841-c654-4ff7-8180-8d6a280a215d">
+
+## DisableIf
+A ``DisableIf`` attribute makes a property read-only based on a specified condition.
+
+```cs
+using Essentials.Inspector;
+using UnityEngine;
+
+public class MyCustomClass : MonoBehaviour
+{
+    public bool propertyDisabled;
+    [DisableIf("propertyDisabled", true)] public int disableIfProperty;
+}
+```
+
+<img width="405" alt="image" src="https://github.com/NotRewd/Unity-Essentials/assets/48103943/a5aa7cb4-9a53-4068-b5a9-a2c39f3e5877">
+<img width="405" alt="image" src="https://github.com/NotRewd/Unity-Essentials/assets/48103943/fab7735f-87a0-4f3e-8866-e0e987aa7177">
+
+## EnableIf
+A ``EnableIf`` attribute makes a property writable based on a specified condition.
+
+```cs
+using Essentials.Inspector;
+using UnityEngine;
+
+public class MyCustomClass : MonoBehaviour
+{
+    public bool propertyEnabled;
+    [EnableIf("propertyEnabled", true)] public int enableIfProperty;
+}
+```
+
+<img width="405" alt="Screenshot 2024-07-06 at 14 43 45" src="https://github.com/NotRewd/Unity-Essentials/assets/48103943/443c1dd9-95e8-4339-af95-ed5fbd936fb5">
+<img width="405" alt="Screenshot 2024-07-06 at 14 43 53" src="https://github.com/NotRewd/Unity-Essentials/assets/48103943/a16fcd3a-418d-4ccc-adcb-03a33709dae0">
+
+## Comparing Values
+Attributes like ``ShowIf``, ``HideIf``, ``EnableIf``, ``DisableIf``, and so on..., can compare not only boolean values but almost any kind of value. Most notably ``float``, ``int`` and ``string``.
 
 ```cs
 using Essentials.Inspector;
@@ -162,5 +213,33 @@ public class MyCustomClass : MonoBehaviour
 
     public float notEqualCondition;
     [ShowIf("notEqualCondition", "!=2.5f")] public float showIfNotEqual;
+}
+```
+
+### Comparing Multiple Values
+You are not restricted to comparing only one value. You can compare multiple values. Simply separate them by a comma.
+
+```cs
+using Essentials.Inspector;
+using UnityEngine;
+
+public class MyCustomClass : MonoBehaviour
+{
+    public float multipleValueCondition;
+    [ShowIf("multipleValueCondition", ">2f", "<3f")] public float multipleValueProperty;
+}
+```
+
+### Compare Types
+By default, when comparing multiple values, the compare type is set to ``CompareType.All`` which means that all of the values need to be satisfied. To change this, simply pass ``CompareType.Any`` to an attribute before passing any values. Now only one value needs to be satisfied.
+
+```cs
+using Essentials.Inspector;
+using UnityEngine;
+
+public class MyCustomClass : MonoBehaviour
+{
+    public float multipleValueCondition;
+    [ShowIf("multipleValueCondition", CompareType.Any, "<3f", ">10f")] public float multipleValueProperty;
 }
 ```
