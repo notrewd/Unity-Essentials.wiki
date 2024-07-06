@@ -1,7 +1,7 @@
 _``Essentials.Inspector`` namespace is needed for this._
 <br />
 <br />
-The Essentials Inspector has a few attributes that help you customize your inspector properties a little bit better.
+The Essentials Inspector has a few attributes that can help you customize your inspector properties a little bit better.
 
 ## FieldColor
 A ``FieldColor`` attribute changes the color of a property's field.
